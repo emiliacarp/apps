@@ -79,7 +79,7 @@ function render(live) {
   }
 }
 // Known live at publish time; the App Store lookup below switches the rest on as Apple approves them.
-let live = new Set([6840832458, 6840846673, 6840918029]);
+let live = new Set([6840832458, 6840846673, 6840918029, 6840844504, 6840918136, 6840839600]);
 render(live);
 window.__lookup = d => { for (const r of (d.results || [])) live.add(r.trackId); render(live); };
 const s = document.createElement("script");
