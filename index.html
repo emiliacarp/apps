@@ -7,8 +7,10 @@
 <meta name="description" content="Party games, date night, and a disposable camera for your phone. Every app $0.99, pay once. No ads, no subscription.">
 <meta property="og:title" content="Skillecta apps — $0.99, pay once">
 <meta property="og:description" content="Party games, date night, and a disposable camera. No ads, no subscription.">
-<meta property="og:image" content="https://emiliacarp.github.io/apps/og.png">
+<meta property="og:image" content="https://apps.skillecta.com/og.png">
 <link rel="icon" href="favicon.svg">
+<link rel="canonical" href="https://apps.skillecta.com/">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root { --bg:#0f0d0c; --card:#1b1816; --line:#2c2724; --ink:#f6f4ef; --dim:#a39a92; --red:#d24a2a; }
   * { box-sizing:border-box; margin:0; padding:0 }
@@ -50,7 +52,7 @@
 
   <footer>
     Made by Skillecta Inc. · <a href="mailto:contact@skillecta.com">contact@skillecta.com</a><br>
-    iPhone · App Store
+    iPhone · App Store &nbsp;·&nbsp; Android · Google Play
   </footer>
 </main>
 <script>
@@ -64,14 +66,17 @@ const APPS = [
   ["life", 6840839600, "afterparty-cam", "Afterparty Cam", "Shoot all night. Develops next morning."],
   ["life", 6840836522, "still-kicking", "Still Kicking", "One tap a day for people who live alone."],
 ];
-const url = id => `https://apps.apple.com/app/id${id}`;
+const UA = navigator.userAgent || "";
+const ANDROID = /Android/.test(UA);
+// Apps approved on Google Play (update as Google approves the rest).
+const PLAY_LIVE = new Set(["white-elephant", "still-kicking", "afterparty-cam"]);
 function render(live) {
   for (const k of ["party", "date", "life"]) document.getElementById(k).innerHTML = "";
   for (const [grp, id, slug, name, line] of APPS) {
-    const on = live.has(id);
-    const el = document.createElement(on ? "a" : "div");
+    const on = ANDROID ? PLAY_LIVE.has(slug) : live.has(id);
+    const el = document.createElement("a");
     el.className = "app" + (on ? "" : " soon");
-    if (on) { el.href = url(id); el.rel = "noopener"; }
+    el.href = on ? `${slug}/get/` : `${slug}/`;
     el.innerHTML = `<img src="icons/${slug}.png" alt=""><div class="txt"><div class="name"></div><div class="line"></div></div><span class="btn">${on ? "Get · $0.99" : "Soon"}</span>`;
     el.querySelector(".name").textContent = name;
     el.querySelector(".line").textContent = line;
@@ -79,7 +84,7 @@ function render(live) {
   }
 }
 // Known live at publish time; the App Store lookup below switches the rest on as Apple approves them.
-let live = new Set([6840832458, 6840846673, 6840918029, 6840844504, 6840918136, 6840839600]);
+let live = new Set([6840832458, 6840846673, 6840918029, 6840844504, 6840918136, 6840839600, 6840836522]);
 render(live);
 window.__lookup = d => { for (const r of (d.results || [])) live.add(r.trackId); render(live); };
 const s = document.createElement("script");
