@@ -59,6 +59,11 @@
   .cell:active { transform:scale(.93); }
   .cell .t { position:relative; z-index:2; text-align:center; line-height:1.12; color:var(--ink); font-weight:700; overflow-wrap:normal; word-break:normal; hyphens:manual; }
   .cell .t.squeeze { hyphens:auto; -webkit-hyphens:auto; overflow-wrap:anywhere; }
+  /* A square too long to show in full (a 60-character special): show its start and a "hold to read" mark, like the app. */
+  .cell.cut .t { align-self:start; }
+  .cell.cut::after { content:"•••"; position:absolute; z-index:3; left:0; right:0; bottom:0; padding-bottom:1px; text-align:center;
+                     font-size:8px; line-height:1.2; color:var(--gold); background:linear-gradient(transparent, var(--cell) 55%); }
+  .cell.cut.on::after { color:#fff; background:none; }
   .cell.free { background:linear-gradient(135deg,var(--gold),#FFAE2B); }
   .cell.free .t { color:var(--night); }
   .cell.free .t::before { content:"FREE"; display:block; font-weight:900; letter-spacing:.08em; margin-bottom:1px; font-size:1.1em; }
@@ -113,7 +118,7 @@
   .party ul { list-style:none; padding:14px 16px; margin:18px 0; width:min(100%,380px); text-align:left; background:rgba(27,21,69,.88);
               border:1px solid var(--edge); border-radius:18px; }
   .party li { display:flex; gap:10px; font-size:15px; padding:4px 0; }
-  .party li span { color:var(--mint); font-weight:900; width:66px; flex:none; font-variant-numeric:tabular-nums; }
+  .party li span { color:var(--mint); font-weight:900; min-width:74px; white-space:nowrap; flex:none; font-variant-numeric:tabular-nums; }
   .party .row { width:min(100%,380px); flex-direction:column; }
   @keyframes pop { from { transform:scale(.2) rotate(-30deg); opacity:0; } }
   @keyframes pulse { from { transform:scale(.9); } to { transform:scale(1.15); } }
@@ -169,8 +174,101 @@ const Codec = (() => {
     return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   }
   async function inflateRaw(bytes) {
-    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
-    return new Uint8Array(await new Response(stream).arrayBuffer());
+    // Older phones (iOS before 16.4, old Android browsers) have no DecompressionStream: unpack by hand there.
+    if (typeof DecompressionStream === "function") {
+      try {
+        const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+        return new Uint8Array(await new Response(stream).arrayBuffer());
+      } catch (e) { /* fall through to the hand-written unpacker */ }
+    }
+    return inflateJS(bytes);
+  }
+  /** Plain raw-DEFLATE (RFC 1951) unpacker. Small and slow, which is fine for a 1 KB card. Throws on bad data. */
+  function inflateJS(src) {
+    const LIMIT = 1 << 18;
+    let pos = 0, have = 0, hold = 0;
+    const out = [];
+    const bits = n => {
+      let v = 0;
+      for (let i = 0; i < n; i++) {
+        if (!have) { if (pos >= src.length) throw new Error("short"); hold = src[pos++]; have = 8; }
+        v |= (hold & 1) << i; hold >>= 1; have--;
+      }
+      return v;
+    };
+    const table = lens => {
+      const count = new Uint16Array(16), offs = new Uint16Array(16), symbol = new Uint16Array(lens.length);
+      for (const l of lens) count[l]++;
+      count[0] = 0;
+      for (let i = 1; i < 16; i++) offs[i] = offs[i - 1] + count[i - 1];
+      lens.forEach((l, s) => { if (l) symbol[offs[l]++] = s; });
+      return { count, symbol };
+    };
+    const read = t => {
+      let code = 0, first = 0, index = 0;
+      for (let len = 1; len < 16; len++) {
+        code |= bits(1);
+        const c = t.count[len];
+        if (code - c < first) return t.symbol[index + (code - first)];
+        index += c; first += c; first <<= 1; code <<= 1;
+      }
+      throw new Error("code");
+    };
+    const LBASE = [3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258];
+    const LEXT = [0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0];
+    const DBASE = [1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577];
+    const DEXT = [0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
+    const ORDER = [16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+    const fixedLit = table(Array.from({ length: 288 }, (_, i) => i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8));
+    const fixedDist = table(Array(30).fill(5));
+    let last = 0;
+    do {
+      last = bits(1);
+      const type = bits(2);
+      if (type === 0) {
+        have = 0;
+        if (pos + 4 > src.length) throw new Error("short");
+        const len = src[pos] | (src[pos + 1] << 8);
+        pos += 4;
+        if (pos + len > src.length || out.length + len > LIMIT) throw new Error("short");
+        for (let i = 0; i < len; i++) out.push(src[pos++]);
+      } else if (type === 3) {
+        throw new Error("type");
+      } else {
+        let lit = fixedLit, dist = fixedDist;
+        if (type === 2) {
+          const nl = bits(5) + 257, nd = bits(5) + 1, nc = bits(4) + 4;
+          const cl = Array(19).fill(0);
+          for (let i = 0; i < nc; i++) cl[ORDER[i]] = bits(3);
+          const ct = table(cl), lens = [];
+          while (lens.length < nl + nd) {
+            const s = read(ct);
+            if (s < 16) { lens.push(s); continue; }
+            let prev = 0, rep;
+            if (s === 16) { if (!lens.length) throw new Error("repeat"); prev = lens[lens.length - 1]; rep = 3 + bits(2); }
+            else if (s === 17) rep = 3 + bits(3);
+            else rep = 11 + bits(7);
+            while (rep--) lens.push(prev);
+          }
+          if (lens.length !== nl + nd) throw new Error("lengths");
+          lit = table(lens.slice(0, nl)); dist = table(lens.slice(nl));
+        }
+        for (;;) {
+          const s = read(lit);
+          if (s < 256) { out.push(s); if (out.length > LIMIT) throw new Error("big"); continue; }
+          if (s === 256) break;
+          const k = s - 257;
+          if (k >= 29) throw new Error("length");
+          const len = LBASE[k] + bits(LEXT[k]);
+          const ds = read(dist);
+          if (ds >= 30) throw new Error("distance");
+          const back = DBASE[ds] + bits(DEXT[ds]);
+          if (back > out.length || out.length + len > LIMIT) throw new Error("distance");
+          for (let i = 0; i < len; i++) out.push(out[out.length - back]);
+        }
+      }
+    } while (!last);
+    return new Uint8Array(out);
   }
   function valid(p) {
     return p && typeof p === "object" && Array.isArray(p.s) && p.s.length === 24 && p.s.every(x => typeof x === "string")
@@ -182,8 +280,11 @@ const Codec = (() => {
       let token = String(raw || "");
       const hash = token.indexOf("#");
       if (hash >= 0) token = token.slice(hash + 1);
+      // Messaging apps sometimes glue a period or other junk onto the end of a link: keep only the card itself.
+      const m = /^[jz][A-Za-z0-9_-]+/.exec(token);
+      if (!m) return null;
+      token = m[0];
       const kind = token[0], body = token.slice(1);
-      if (!body) return null;
       let bytes = fromB64url(body);
       if (kind === "z") bytes = await inflateRaw(bytes);
       else if (kind !== "j") return null;
@@ -196,7 +297,7 @@ const Codec = (() => {
     const ordered = { d: p.d, f: p.f, m: p.m, n: p.n, s: p.s, v: p.v ?? 1 };
     return "j" + toB64url(new TextEncoder().encode(JSON.stringify(ordered)));
   }
-  return { decode, encodePlain, fromB64url, toB64url };
+  return { decode, encodePlain, fromB64url, toB64url, inflateJS };
 })();
 if (typeof module !== "undefined") module.exports = Codec;
 </script>
@@ -387,9 +488,11 @@ function fitText() {
     let size = Math.min(15, cell.clientWidth * 0.19);
     t.style.fontSize = size + "px";
     t.classList.remove("squeeze");
+    cell.classList.remove("cut");
     const over = () => t.scrollHeight > cell.clientHeight - 6 || t.scrollWidth > cell.clientWidth - 8;
     while (over() && size > 9) { size = Math.max(9, size - 0.5); t.style.fontSize = size + "px"; }
     if (over()) t.classList.add("squeeze");
+    if (over()) cell.classList.add("cut");
   });
 }
 addEventListener("resize", () => { if (card) { bulbs(); fitText(); } });
