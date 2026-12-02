@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Last Call · $0.99</title>
+<meta property="og:title" content="Get Last Call: Drinking Games">
+<meta property="og:description" content="Drinking games for adults. $0.99, pay once. iPhone and Android.">
+<meta property="og:image" content="https://apps.skillecta.com/last-call/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=APP_STORE_ID">
+<!-- TODO before launch: replace APP_STORE_ID with the App Store Connect app id, and flip PLAY_LIVE once Google Play approves. -->
+<script>
+(function(){
+  var ua = navigator.userAgent || "";
+  var APP_STORE_ID = "";
+  var ios = APP_STORE_ID ? "https://apps.apple.com/app/id" + APP_STORE_ID : "https://apps.skillecta.com/last-call/";
+  var play = "https://play.google.com/store/apps/details?id=com.skillecta.lastcall";
+  var site = "https://apps.skillecta.com/last-call/";
+  var PLAY_LIVE = false;
+  var to = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? ios : /Android/.test(ua) ? (PLAY_LIVE ? play : site) : site;
+  location.replace(to);
+})();
+</script>
+<style>body{font:17px/1.5 -apple-system,system-ui,sans-serif;max-width:520px;margin:60px auto;padding:0 20px;text-align:center;background:#0E0806;color:#FFF3E0}a{display:block;margin:12px 0;color:#F2A541}</style>
+</head><body>
+<h1>Last Call</h1>
+<a href="https://apps.skillecta.com/last-call/">Get it on the App Store</a>
+<a href="https://play.google.com/store/apps/details?id=com.skillecta.lastcall">Get it on Google Play</a>
+<a href="https://apps.skillecta.com/last-call/">More about the app</a>
+</body></html>
