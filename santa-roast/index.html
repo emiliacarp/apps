@@ -17,7 +17,7 @@
 body{margin:0;font:17px/1.55 -apple-system,system-ui,sans-serif;color:var(--cream);background:linear-gradient(var(--night2),var(--night)) fixed;min-height:100vh}
 main{max-width:640px;margin:0 auto;padding:40px 20px 80px}
 h1,h2,h3{font-family:"New York",Georgia,serif;line-height:1.1}h1{font-size:44px;margin:12px 0 8px}h2{font-size:26px;margin-top:52px;color:var(--brass)}
-.kick{letter-spacing:.3em;font-weight:900;font-size:12px;color:var(--brass)}
+.kick{letter-spacing:.3em;font-weight:900;font-size:12px;color:var(--brass)}.kick .by{letter-spacing:.04em;font-weight:600;text-transform:none;opacity:.8;color:var(--cream)}
 .lead{opacity:.82;font-size:19px;margin:0 0 6px}.small{font-size:14px;opacity:.7}
 a{color:var(--brass)}.icon{width:76px;height:76px;border-radius:18px}
 .card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:20px;margin-top:26px}
@@ -61,7 +61,7 @@ footer{opacity:.6;font-size:14px;margin-top:60px}
 .alt{margin-top:40px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.05);font-size:15px}
 </style></head><body><main>
 <img class="icon" src="icon.png" alt="Santa Roast icon">
-<div class="kick">SANTA ROAST</div>
+<div class="kick">SANTA ROAST <span class="by">by visionpod.ai</span></div>
 <h1>Santa has notes.</h1>
 <p class="lead">Type a name and their worst habits. Santa leaves them a personal roast voicemail in his real voice, right here in your browser.</p>
 <p class="small">$0.99 per roast. No app, no account. Pay with card, Apple Pay or Google Pay.</p>
@@ -87,6 +87,7 @@ footer{opacity:.6;font-size:14px;margin-top:60px}
   <label class="adult" id="adultRow"><input type="checkbox" id="adult">I'm 18 or older</label>
   <p class="small" style="margin-top:16px">Santa roasts habits, not people: no slurs, nothing about looks, bodies, race, religion or who someone loves. He writes the roast before you pay, so if he won't record it, you're not charged.</p>
   <button class="go" id="go" type="submit">Get the roast · $0.99</button>
+  <p class="small" style="margin:10px 0 0;text-align:center">Secure checkout by visionpod.ai · shows as VISIONPOD.AI on your statement</p>
   <div class="msg" id="msg" role="alert"></div>
 </form>
 
@@ -127,17 +128,18 @@ footer{opacity:.6;font-size:14px;margin-top:60px}
 <p>Questions or problems? Email <a href="mailto:contact@skillecta.com">contact@skillecta.com</a> and a real person will answer.</p>
 <p><b>Santa refused my roast.</b> He won't do slurs, sexual content, or jokes about looks, bodies, race, religion or who someone loves. You weren't charged. Try different sins.<br>
 <b>I paid but didn't get it.</b> Open the link Stripe sent you back to, or email us with the time you paid and we'll fix it or refund you.<br>
-<b>Refunds.</b> If Santa's voicemail didn't work, email us and we'll refund you.</p>
+<b>Refunds.</b> If Santa's voicemail didn't work, email us and we'll refund you.<br>
+<b>What's VISIONPOD.AI on my statement?</b> That's us. Santa Roast is made by <a href="https://visionpod.ai">visionpod.ai</a>.</p>
 
 <h2 id="privacy">Privacy Policy</h2>
-<p><i>Last updated December 3, 2026.</i> Santa Roast is made by Skillecta Inc.</p>
-<p><b>What you type.</b> The name, "from" and sins you type are sent over an encrypted connection to our server, which asks Amazon Bedrock to write the script and ElevenLabs to perform the voice. To deliver your roast after you pay, the name, title and script are attached to your order at Stripe, our payment processor, and kept in Stripe's order records. We don't keep them on our own server, and we don't use them for advertising or to train models.</p>
+<p><i>Last updated December 3, 2026.</i> Santa Roast is made by visionpod.ai, a Skillecta Inc. company.</p>
+<p><b>What you type.</b> The name, "from" and sins you type are sent over an encrypted connection to our servers and the service providers that help us make your voicemail. To deliver your roast after you pay, the name, title and script are attached to your order at Stripe, our payment processor, and kept in Stripe's order records. We don't keep them on our own server, and we don't use them for advertising or to train models.</p>
 <p><b>Payments.</b> Stripe handles your payment. We never see your full card number. Stripe's privacy policy applies to what you enter on its checkout page.</p>
 <p><b>On your device.</b> Your finished voicemail is saved in your browser so you can play it again. Clearing your browser data deletes it.</p>
 <p><b>No tracking.</b> No ads, no analytics, no tracking cookies. To prevent abuse, our server keeps daily request counts per network address and per order; these counters delete themselves.</p>
 <p><b>Adults.</b> Santa Roast is for adults. It isn't directed to children under 13, and "Unhinged" is for people 18 or older.</p>
 <p><b>Contact.</b> <a href="mailto:contact@skillecta.com">contact@skillecta.com</a></p>
-<footer>© 2026 Skillecta Inc.</footer>
+<footer>© 2026 <a href="https://visionpod.ai">visionpod.ai</a> · Skillecta Inc.</footer>
 </main>
 <script src="video.js?v=3"></script>
 <script>
