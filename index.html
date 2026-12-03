@@ -66,6 +66,7 @@ const APPS = [
   ["life", 6840839600, "afterparty-cam", "Afterparty Cam", "Shoot all night. Develops next morning."],
   ["party", 6842142615, "elf-spy-cam", "Elf Spy Cam", "Your elf, caught on camera at 2 AM."],
   ["party", 6842143091, "last-call", "Last Call", "Drinking games for adults. Sips, never shots."],
+  ["party", 6842124602, "copycat-party", "Copycat Party", "Dance, freeze, sing. The camera is the judge."],
   ["life", 6840836522, "still-kicking", "Still Kicking", "One tap a day for people who live alone."],
   ["life", 6842143307, "chore-piggy", "Chore Piggy", "Chore stickers, allowance jars, pay once."],
 ];
@@ -87,7 +88,7 @@ function render(live) {
   }
 }
 // Known live at publish time; the App Store lookup below switches the rest on as Apple approves them.
-let live = new Set([6840832458, 6840846673, 6840918029, 6840844504, 6840918136, 6840839600, 6840836522]);
+let live = new Set([6840832458, 6840846673, 6840918029, 6840844504, 6840918136, 6840839600, 6840836522, 6842124602]);
 render(live);
 window.__lookup = d => { for (const r of (d.results || [])) live.add(r.trackId); render(live); };
 const s = document.createElement("script");
