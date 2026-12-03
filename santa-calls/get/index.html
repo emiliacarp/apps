@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Santa Calls · $0.99</title>
+<meta property="og:title" content="Get Santa Calls">
+<meta property="og:description" content="$0.99, pay once. iPhone and Android.">
+<meta property="og:image" content="https://apps.skillecta.com/santa-calls/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6840917893">
+<script>
+(function(){
+  var ua = navigator.userAgent || "";
+  var ios = "https://apps.apple.com/app/id6840917893";
+  var play = "https://play.google.com/store/apps/details?id=com.skillecta.santaroast";
+  var site = "https://apps.skillecta.com/santa-calls/";
+  var PLAY_LIVE = false;
+  var IOS_LIVE = false; // flip to true when Apple approves Santa Calls
+  var to = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? (IOS_LIVE ? ios : site) : /Android/.test(ua) ? (PLAY_LIVE ? play : site) : site;
+  location.replace(to);
+})();
+</script>
+<style>body{font:17px/1.5 -apple-system,system-ui,sans-serif;max-width:520px;margin:60px auto;padding:0 20px;text-align:center}a{display:block;margin:12px 0}</style>
+</head><body>
+<h1>Santa Calls</h1>
+<a href="https://apps.apple.com/app/id6840917893">Get it on the App Store</a>
+<a href="https://play.google.com/store/apps/details?id=com.skillecta.santaroast">Get it on Google Play</a>
+<a href="https://apps.skillecta.com/santa-calls/">More about the app</a>
+</body></html>
