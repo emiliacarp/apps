@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chore Chart by Age (2 to 12) · Free Printable Weekly Chart</title>
+<meta name="description" content="Free printable chore chart by age: age-appropriate chores for kids 2 to 12, a blank weekly chore chart (Monday to Sunday), and simple allowance tips with Spend, Save and Give jars.">
+<meta name="apple-itunes-app" content="app-id=6842143307">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Chore chart by age (2 to 12)">
+<meta property="og:description" content="Age-appropriate chores for kids 2 to 12, a blank weekly chart, and Spend/Save/Give allowance tips. One printable page.">
+<meta property="og:url" content="https://apps.skillecta.com/chore-piggy/chore-chart/">
+<meta property="og:image" content="https://apps.skillecta.com/chore-piggy/og.png">
+<meta property="og:image:width" content="1024"><meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://apps.skillecta.com/chore-piggy/chore-chart/">
+<link rel="icon" href="/icons/chore-piggy.png">
+<style>
+  :root { --cream:#FFF1D6; --ink:#3A2A30; --soft:#6B5A60; --pink:#B8486A; --blue:#2F68C4; --mint:#E3F4EC; --mintline:#9CCBB6;
+          --round: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--cream); color:var(--ink); font:16px/1.55 -apple-system, system-ui, sans-serif; }
+  .top, .tools, footer { max-width:880px; margin:0 auto; padding:16px 18px; }
+  .top { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:14px; }
+  .top a { color:var(--ink); text-decoration:none; display:inline-flex; gap:8px; align-items:center; }
+  .top img { width:24px; height:24px; border-radius:6px; }
+  .tools { padding-top:0; display:flex; gap:12px; align-items:center; flex-wrap:wrap; color:var(--soft); font-size:14px; }
+  .printbtn { font:700 15px/1 var(--round); background:var(--pink); color:#fff; border:0; border-radius:99px; padding:12px 20px; cursor:pointer; }
+  .sheet { max-width:880px; margin:0 auto; background:#fff; border:2px solid #F2D9AE; border-radius:26px; padding:36px 40px; }
+  .kicker { font:800 12px/1 var(--round); letter-spacing:.16em; text-transform:uppercase; color:var(--blue); }
+  h1 { font:800 clamp(32px, 5.6vw, 46px)/1.02 var(--round); color:var(--pink); margin:10px 0 8px; }
+  .lede { font-size:17px; color:var(--soft); margin:0; }
+  h2 { font:800 20px/1.25 var(--round); color:var(--blue); margin:24px 0 8px; }
+  table { width:100%; border-collapse:collapse; }
+  .ages th { font:800 15px/1.2 var(--round); color:#fff; background:var(--pink); padding:8px; text-align:left; }
+  .ages th:first-child { border-top-left-radius:12px; } .ages th:last-child { border-top-right-radius:12px; }
+  .ages td { vertical-align:top; padding:8px; border:1px solid #F2D9AE; font-size:14px; }
+  .ages ul { margin:0; padding-left:1.05em; }
+  .ages li { margin:0 0 4px; }
+  .note { font-size:14px; color:var(--soft); margin:8px 0 0; }
+  .namebar { display:flex; gap:24px; flex-wrap:wrap; font-weight:700; margin:4px 0 8px; }
+  .namebar span { flex:1; min-width:200px; border-bottom:2px solid var(--ink); padding-bottom:2px; }
+  .namebar.money span { min-width:110px; }
+  .namebar.money span:first-child { flex:1.6; min-width:200px; }
+  .week { table-layout:fixed; }
+  .week th { font:800 14px/1 var(--round); padding:8px 4px; background:var(--mint); border:1.5px solid var(--mintline); }
+  .week th:first-child { text-align:left; padding-left:10px; width:34%; }
+  .week td { height:36px; border:1.5px solid var(--mintline); }
+  .jars { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; }
+  .jar { background:var(--mint); border:2px solid var(--mintline); border-radius:18px; padding:12px 14px; font-size:14px; }
+  .jar b { display:block; font:800 17px/1.2 var(--round); color:var(--blue); margin-bottom:4px; }
+  .tips { margin:10px 0 0; padding-left:1.2em; font-size:14px; }
+  .tips li { margin-bottom:4px; }
+  .cta { display:flex; gap:18px; align-items:center; border:2px dashed var(--pink); border-radius:20px; padding:14px 16px; margin-top:22px; break-inside:avoid; }
+  .cta .qr { width:104px; height:104px; flex:none; }
+  .cta p { margin:0 0 6px; }
+  .cta .big { font:800 19px/1.2 var(--round); color:var(--pink); }
+  .btn { display:inline-block; background:#000; color:#fff; text-decoration:none; font-weight:600; padding:10px 16px; border-radius:12px; margin-top:2px; }
+  .url { font:13px/1.3 ui-monospace, Menlo, monospace; color:var(--soft); }
+  footer { color:var(--soft); font-size:14px; line-height:1.8; padding-top:28px; padding-bottom:60px; }
+  footer a { color:var(--blue); }
+  @media screen and (max-width:720px) {
+    .sheet { padding:24px 14px; border-radius:0; border-left:0; border-right:0; }
+    .ages thead { display:none; } .ages tr, .ages td { display:block; } .ages td::before { content:attr(data-age); display:block; font:800 15px/1.2 var(--round); color:var(--pink); margin-bottom:4px; }
+    .jars { grid-template-columns:1fr; } .cta { flex-direction:column; align-items:flex-start; }
+    .week th { font-size:12px; padding:6px 2px; }
+  }
+  @page { size:letter; margin:0.4in; }
+  @media print {
+    .top, .tools, footer, .btn, .printbtn { display:none !important; }
+    * { color:#000 !important; background:transparent !important; box-shadow:none !important; border-color:#000 !important; }
+    body { font-size:9pt; line-height:1.3; }
+    .sheet { max-width:none; margin:0; padding:0; border:0; border-radius:0; }
+    h1 { font-size:20pt; margin:2pt 0 2pt; }
+    .lede { font-size:9.5pt; }
+    h2 { font-size:11.5pt; margin:8pt 0 4pt; }
+    .ages th { font-size:9pt; padding:3pt 4pt; border:0.75pt solid #000; border-radius:0 !important; }
+    .ages td { font-size:8.3pt; padding:3pt 4pt; border-width:0.75pt; }
+    .ages li { margin-bottom:1pt; }
+    .note { font-size:8pt; margin-top:3pt; }
+    .namebar { margin:2pt 0 4pt; } .namebar span { border-bottom-width:0.75pt; }
+    .week th { font-size:9pt; padding:4pt 2pt; border-width:0.75pt; }
+    .week td { height:0.31in; border-width:0.75pt; }
+    .jars { gap:8pt; }
+    .jar { padding:5pt 7pt; font-size:8.3pt; border-width:0.75pt; border-radius:8pt; }
+    .jar b { font-size:10pt; margin-bottom:1pt; }
+    .tips { font-size:8.3pt; margin-top:4pt; }
+    .tips li { margin-bottom:1pt; }
+    .cta { margin-top:8pt; padding:6pt 10pt; gap:12pt; border-width:1pt; }
+    .cta .qr { width:0.85in; height:0.85in; }
+    .cta .big { font-size:11.5pt; }
+    a { text-decoration:none; }
+  }
+</style>
+</head>
+<body>
+<nav class="top">
+  <a href="/"><img src="/favicon.svg" alt="">Skillecta apps</a>
+  <a href="/chore-piggy/"><img src="/icons/chore-piggy.png" alt="">Chore Piggy</a>
+</nav>
+<div class="tools"><button class="printbtn" type="button" onclick="window.print()">Print this page</button><span>One US Letter page. Stick it on the fridge.</span></div>
+
+<article class="sheet">
+  <div class="kicker">Free printable · Ages 2 to 12</div>
+  <h1>Chore chart by age (2 to 12)</h1>
+  <p class="lede">What kids can actually do at each age, a weekly chart to fill in, and a simple allowance system that teaches more than "money comes from the wall."</p>
+
+  <h2>Age-appropriate chores</h2>
+  <table class="ages">
+    <thead><tr><th>Ages 2 to 3</th><th>Ages 4 to 5</th><th>Ages 6 to 7</th><th>Ages 8 to 9</th><th>Ages 10 to 12</th></tr></thead>
+    <tbody><tr>
+      <td data-age="Ages 2 to 3"><ul><li>Toys into the bin</li><li>Dirty clothes in the hamper</li><li>Books back on the shelf</li><li>Wipe up spills (with help)</li><li>Scoop the pet food</li><li>Match socks (loosely)</li></ul></td>
+      <td data-age="Ages 4 to 5"><ul><li>Make the bed, roughly</li><li>Set out napkins and forks</li><li>Clear own plate</li><li>Water the plants</li><li>Sort laundry by color</li><li>Dust low shelves with a sock on one hand</li></ul></td>
+      <td data-age="Ages 6 to 7"><ul><li>Make the bed, properly</li><li>Fold towels</li><li>Sweep with a small broom</li><li>Put groceries on low shelves</li><li>Empty small trash cans</li><li>Pack own backpack</li></ul></td>
+      <td data-age="Ages 8 to 9"><ul><li>Load or unload the dishwasher</li><li>Vacuum one room</li><li>Take out trash and recycling</li><li>Put away own laundry</li><li>Feed the pet solo</li><li>Make own sandwich</li></ul></td>
+      <td data-age="Ages 10 to 12"><ul><li>Do own laundry, start to finish</li><li>Clean the bathroom sink and mirror</li><li>Mop a floor</li><li>Change own sheets</li><li>Cook a simple meal with a grown-up nearby</li><li>Help a younger sibling with their chore</li></ul></td>
+    </tr></tbody>
+  </table>
+  <p class="note">Every kid is different. Start with one or two chores, show them twice, and let them do it badly for a while. Badly done by them beats perfectly done by you.</p>
+
+  <h2>This week's chores</h2>
+  <div class="namebar"><span>Name:</span><span>Week of:</span></div>
+  <table class="week">
+    <thead><tr><th>Chore</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr></thead>
+    <tbody>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <div class="namebar money" style="margin-top:10px"><span>Earned this week: $</span><span>Spend: $</span><span>Save: $</span><span>Give: $</span></div>
+
+  <h2>Allowance tips: Spend, Save, Give</h2>
+  <div class="jars">
+    <div class="jar"><b>Spend</b>Theirs to spend, even on something silly. Buying junk with their own money is the cheapest lesson they'll ever get.</div>
+    <div class="jar"><b>Save</b>For one goal they picked. Tape a picture of it on the jar so they can watch it get closer.</div>
+    <div class="jar"><b>Give</b>A little set aside for someone else. They choose who: a food drive, a friend's fundraiser, the animal shelter.</div>
+  </div>
+  <ul class="tips">
+    <li><b>How much?</b> Many families use 50 cents to $1 a week for each year of age. Start small; you can always give a raise.</li>
+    <li><b>How to split it.</b> A third in each jar is easy to start. Older kids can choose their own split.</li>
+    <li><b>Pay on the same day every week.</b> Being consistent matters more than the amount.</li>
+    <li><b>Family chores vs. paid chores.</b> Some jobs are just part of living here. Extra jobs can earn extra.</li>
+  </ul>
+
+  <aside class="cta">
+    <!--QR:chore-piggy--><svg class="qr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="QR code for apps.skillecta.com/chore-piggy/get" data-url="https://apps.skillecta.com/chore-piggy/get"><rect width="37" height="37" fill="#fff"/><path fill="#000" d="M4 4h7v1h-7zM13 4h2v1h-2zM16 4h1v1h-1zM20 4h4v1h-4zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM15 5h7v1h-7zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h3v1h-3zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h6v1h-6zM21 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h2v1h-2zM15 8h1v1h-1zM17 8h2v1h-2zM20 8h1v1h-1zM22 8h3v1h-3zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM14 9h2v1h-2zM19 9h4v1h-4zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM12 11h1v1h-1zM15 11h2v1h-2zM18 11h2v1h-2zM24 11h1v1h-1zM4 12h1v1h-1zM6 12h5v1h-5zM16 12h2v1h-2zM21 12h1v1h-1zM24 12h1v1h-1zM26 12h5v1h-5zM5 13h2v1h-2zM8 13h2v1h-2zM11 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM20 13h7v1h-7zM28 13h1v1h-1zM32 13h1v1h-1zM5 14h1v1h-1zM7 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM15 14h5v1h-5zM21 14h1v1h-1zM24 14h1v1h-1zM26 14h2v1h-2zM4 15h2v1h-2zM8 15h2v1h-2zM14 15h1v1h-1zM18 15h2v1h-2zM23 15h1v1h-1zM25 15h2v1h-2zM28 15h2v1h-2zM31 15h1v1h-1zM5 16h1v1h-1zM7 16h1v1h-1zM10 16h2v1h-2zM15 16h1v1h-1zM17 16h5v1h-5zM27 16h1v1h-1zM29 16h2v1h-2zM7 17h1v1h-1zM9 17h1v1h-1zM13 17h3v1h-3zM20 17h5v1h-5zM26 17h3v1h-3zM32 17h1v1h-1zM6 18h1v1h-1zM8 18h5v1h-5zM14 18h2v1h-2zM17 18h4v1h-4zM24 18h2v1h-2zM28 18h3v1h-3zM5 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM11 19h2v1h-2zM14 19h1v1h-1zM16 19h1v1h-1zM18 19h3v1h-3zM24 19h1v1h-1zM26 19h1v1h-1zM28 19h1v1h-1zM31 19h1v1h-1zM4 20h1v1h-1zM10 20h1v1h-1zM12 20h3v1h-3zM16 20h3v1h-3zM21 20h2v1h-2zM27 20h1v1h-1zM29 20h2v1h-2zM4 21h1v1h-1zM6 21h3v1h-3zM12 21h3v1h-3zM16 21h1v1h-1zM21 21h8v1h-8zM30 21h1v1h-1zM32 21h1v1h-1zM4 22h1v1h-1zM10 22h4v1h-4zM18 22h4v1h-4zM25 22h2v1h-2zM28 22h1v1h-1zM30 22h1v1h-1zM4 23h1v1h-1zM6 23h1v1h-1zM8 23h2v1h-2zM12 23h1v1h-1zM14 23h2v1h-2zM18 23h3v1h-3zM24 23h1v1h-1zM26 23h1v1h-1zM28 23h1v1h-1zM31 23h1v1h-1zM4 24h1v1h-1zM6 24h3v1h-3zM10 24h2v1h-2zM13 24h7v1h-7zM21 24h1v1h-1zM23 24h6v1h-6zM30 24h3v1h-3zM12 25h2v1h-2zM18 25h1v1h-1zM20 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h5v1h-5zM4 26h7v1h-7zM13 26h1v1h-1zM16 26h1v1h-1zM18 26h2v1h-2zM21 26h4v1h-4zM26 26h1v1h-1zM28 26h3v1h-3zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM14 27h2v1h-2zM23 27h2v1h-2zM28 27h1v1h-1zM31 27h2v1h-2zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM12 28h1v1h-1zM16 28h1v1h-1zM19 28h3v1h-3zM24 28h5v1h-5zM30 28h3v1h-3zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM12 29h2v1h-2zM15 29h2v1h-2zM20 29h3v1h-3zM27 29h1v1h-1zM29 29h4v1h-4zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM12 30h3v1h-3zM16 30h2v1h-2zM19 30h2v1h-2zM22 30h10v1h-10zM4 31h1v1h-1zM10 31h1v1h-1zM15 31h2v1h-2zM18 31h1v1h-1zM20 31h1v1h-1zM22 31h1v1h-1zM24 31h6v1h-6zM31 31h1v1h-1zM4 32h7v1h-7zM12 32h1v1h-1zM14 32h2v1h-2zM17 32h2v1h-2zM21 32h1v1h-1zM23 32h1v1h-1zM28 32h1v1h-1zM30 32h1v1h-1z"/></svg><!--/QR-->
+    <div>
+      <p class="big">Rather tap than tape?</p>
+      <p>Chore Piggy puts this chart on one family device: kids tap their chore stickers, you approve with a grown-up PIN, and coins drop into Spend, Save and Give jars. $0.99, pay once, no subscription.</p>
+      <a class="btn" href="https://apps.skillecta.com/chore-piggy/get">Get Chore Piggy</a>
+      <p class="url">Scan or visit apps.skillecta.com/chore-piggy/get</p>
+    </div>
+  </aside>
+</article>
+
+<footer>
+  More free printables: <a href="/dinner-bingo/printable/">Christmas Dinner Bingo cards</a> · <a href="/white-elephant/rules/">White elephant rules</a> · <a href="/office-party-kit/">Office holiday party kit</a><br>
+  Made by Skillecta Inc. · <a href="mailto:contact@skillecta.com">contact@skillecta.com</a> · <a href="/">All apps</a>
+</footer>
+</body>
+</html>
