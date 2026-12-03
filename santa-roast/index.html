@@ -56,6 +56,8 @@ input[type=text]:focus{outline:2px solid var(--brass);border-color:transparent}
 .play{width:72px;height:72px;border-radius:50%;border:0;background:var(--brass);color:var(--night);font-size:28px;cursor:pointer}
 .calling{display:none;text-align:center;padding:40px 0}.calling .phone{font-size:56px;display:inline-block;animation:ring .12s infinite alternate}@keyframes ring{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
 footer{opacity:.6;font-size:14px;margin-top:60px}
+.vid{display:none;margin:22px auto 0;max-width:420px}.vid video{width:min(260px,70%);aspect-ratio:9/16;border-radius:18px;background:#000;box-shadow:0 18px 40px #0008}
+.bar{height:10px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;margin:12px 0 6px}.bar i{display:block;height:100%;width:0;background:var(--brass);transition:width .2s}
 .alt{margin-top:40px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.05);font-size:15px}
 </style></head><body><main>
 <img class="icon" src="icon.png" alt="Santa Roast icon">
@@ -105,12 +107,17 @@ footer{opacity:.6;font-size:14px;margin-top:60px}
   <div class="cap" id="cap"></div>
   <div class="stamp" id="stamp"></div>
   <div class="ctl"><button class="play" id="play" aria-label="Play">▶︎</button></div>
+  <button class="go" id="mkvid" type="button" style="max-width:420px;margin:22px auto 0">🎬 Make it a video for TikTok, Reels &amp; Stories</button>
+  <div class="vid" id="vidWork"><div class="bar"><i id="vidBar"></i></div><p class="small" id="vidNote">Making your video… Keep this screen open. It takes about as long as the voicemail.</p></div>
+  <div class="vid" id="vidDone"><video id="vidOut" playsinline controls></video>
+    <button class="go" id="vidShare" type="button">Share the video</button>
+    <div class="ctl"><a class="ghost" id="vidDl" download>Save the video</a></div></div>
   <div class="ctl">
-    <button class="ghost" id="share">Send it</button>
+    <button class="ghost" id="share">Send the audio</button>
     <a class="ghost" id="dl" download>Download the MP3</a>
     <a class="ghost" href="./#make" id="again">Roast someone else</a>
   </div>
-  <p class="small" style="margin-top:18px">Saved on this device. Send it as a voice message, or play it out loud at dinner.</p>
+  <p class="small" style="margin-top:18px">Saved on this device. Post the video, send the audio as a voice message, or play it out loud at dinner.</p>
   <audio id="audio" preload="auto"></audio>
 </section>
 
@@ -132,6 +139,7 @@ footer{opacity:.6;font-size:14px;margin-top:60px}
 <p><b>Contact.</b> <a href="mailto:contact@skillecta.com">contact@skillecta.com</a></p>
 <footer>© 2026 Skillecta Inc.</footer>
 </main>
+<script src="video.js?v=3"></script>
 <script>
 const API = "https://n47kfjnhwy73kyanxp57lptx2y0feokv.lambda-url.us-east-2.on.aws";
 const $ = (id) => document.getElementById(id);
@@ -181,7 +189,31 @@ function render(v) {
     if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], text: "Santa left you a voicemail 🎅 apps.skillecta.com/santa-roast" }); } catch {} }
     else $("dl").click();
   };
+  setupVideo(v, bytes);
   show("result"); $("result").scrollIntoView({ behavior: "smooth" });
+}
+function setupVideo(v, bytes) {
+  const mk = $("mkvid"); ["vidWork", "vidDone"].forEach((x) => $(x).style.display = "none");
+  if (!window.canMakeRoastVideo || !canMakeRoastVideo()) { mk.style.display = "none"; return; }
+  mk.style.display = "block"; mk.disabled = false;
+  mk.onclick = async () => {
+    mk.style.display = "none"; $("vidWork").style.display = "block"; $("vidBar").style.width = "0";
+    audio.pause();
+    try {
+      const { blob, ext } = await makeRoastVideo(v, bytes.buffer.slice(0), (p) => $("vidBar").style.width = Math.round(p * 100) + "%");
+      const name = `Santa Roast for ${v.name}.${ext}`, url = URL.createObjectURL(blob);
+      $("vidOut").src = url; $("vidDl").href = url; $("vidDl").download = name;
+      $("vidWork").style.display = "none"; $("vidDone").style.display = "block";
+      const file = new File([blob], name, { type: blob.type });
+      const caption = `Santa left ${v.name} a voicemail 🎅 Get your own roast: apps.skillecta.com/santa-roast`;
+      $("vidShare").onclick = async () => {
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], text: caption }); } catch {} }
+        else $("vidDl").click();
+      };
+    } catch (e) {
+      $("vidNote").textContent = "Your browser couldn't make the video. Try Safari on iPhone or Chrome on Android, or send the audio instead.";
+    }
+  };
 }
 function drawCap(t) {   // the line being spoken, ~8 words at a time
   if (!words.length) return; let i = words.findIndex((w) => w.e >= t); if (i < 0) i = words.length - 1;
