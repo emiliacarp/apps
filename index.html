@@ -84,7 +84,7 @@ const APPS = [
 const UA = navigator.userAgent || "";
 const ANDROID = /Android/.test(UA);
 // Apps approved on Google Play (update as Google approves the rest).
-const PLAY_LIVE = new Set(["white-elephant", "still-kicking", "afterparty-cam"]);
+const PLAY_LIVE = new Set(["white-elephant", "still-kicking", "afterparty-cam", "santa-roast"]);
 function render(live) {
   for (const k of ["party", "date", "life"]) document.getElementById(k).innerHTML = "";
   for (const [grp, id, slug, name, line] of APPS) {
