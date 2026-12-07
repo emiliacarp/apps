@@ -50,7 +50,26 @@ EXTRA_SOON = [  # no store id on file yet
 ]
 SECTIONS = [("holiday", "Holidays"), ("party", "Party & date night"), ("family", "Family & kids"),
             ("everyday", "Camera & everyday"), ("platform", "Our platforms")]
-PLAY_LIVE = ["white-elephant", "still-kicking", "afterparty-cam", "santa-roast", "copycat-party"]
+# App Store id -> Google Play package. Each one is checked against Google Play at build time; a package
+# that does not answer is left off the page, so a link never points at a missing listing.
+PLAY = {
+    6840918029: "com.skillecta.whiteelephant", 6840917893: "com.skillecta.santaroast",
+    6842124602: "com.skillecta.copycatparty", 6840839600: "com.skillecta.afterpartycam",
+    6840836522: "com.skillecta.stillkicking", 6843109483: "com.skillecta.sealed",
+    6843109437: "com.skillecta.papertrail",
+    6761286383: "app.xpkids.learn", 6760278241: "com.emiliacarpinisan.justme", 6762166270: "ai.visionpod.app",
+    6761443625: "com.realstamp.app", 6761924982: "ai.artistpod.app", 6760856049: "com.artistpod.theone",
+    6759236679: "ai.emiliac.app",
+}
+PLAY_URL = "https://play.google.com/store/apps/details?id="
+
+
+def on_play(pkg):
+    req = urllib.request.Request(PLAY_URL + pkg + "&hl=en_US&gl=US", headers={"User-Agent": "Mozilla/5.0"})
+    try:
+        return urllib.request.urlopen(req, timeout=30).status == 200
+    except Exception:
+        return False
 
 
 def fetch():
@@ -68,7 +87,11 @@ def main():
     for i, (slug, sec, line) in CATALOG.items():
         r = live.get(i)
         has_get = bool(slug) and os.path.isdir(os.path.join(ROOT, slug, "get"))
-        a = {"id": i, "slug": slug, "sec": sec, "line": line, "get": has_get, "live": bool(r)}
+        pkg = PLAY.get(i)
+        if pkg and not on_play(pkg):
+            print("NOT ON GOOGLE PLAY (link left off):", pkg); pkg = None
+        a = {"id": i, "slug": slug, "sec": sec, "line": line, "get": has_get, "live": bool(r),
+             "play": PLAY_URL + pkg if pkg else ""}
         if r:
             shots = r.get("screenshotUrls") or r.get("ipadScreenshotUrls") or []
             a.update(name=short(r["trackName"]), full=r["trackName"], price=r["formattedPrice"],
@@ -78,16 +101,16 @@ def main():
             a.update(name=SOON.get(i, slug), full=SOON.get(i, slug), price="", icon=f"icons/{slug}.png", shot="", url="")
         apps.append(a)
     for e in EXTRA_SOON:
-        apps.append(dict(e, full=e["name"], price="", icon=f"icons/{e['slug']}.png", shot="", url="", get=False, live=False))
+        apps.append(dict(e, full=e["name"], price="", icon=f"icons/{e['slug']}.png", shot="", url="", get=False, live=False, play=""))
     n_live = sum(a["live"] for a in apps)
     tpl = open(os.path.join(ROOT, "tools", "hub-template.html")).read()
     out = (tpl.replace("/*APPS*/[]", json.dumps(apps, ensure_ascii=False))
               .replace("/*SECTIONS*/[]", json.dumps(SECTIONS))
-              .replace("/*PLAY*/[]", json.dumps(PLAY_LIVE))
               .replace("/*HIDE*/[]", json.dumps(sorted(HIDE)))
-              .replace("__ARTIST__", str(ARTIST)).replace("__NLIVE__", str(n_live)))
+              .replace("__ARTIST__", str(ARTIST)).replace("__NLIVE__", str(n_live))
+              .replace("__NPLAY__", str(sum(bool(a["play"]) for a in apps))))
     open(os.path.join(ROOT, "index.html"), "w").write(out)
-    print(f"index.html written: {len(apps)} apps, {n_live} live")
+    print(f"index.html written: {len(apps)} apps, {n_live} on the App Store, {sum(bool(a['play']) for a in apps)} on Google Play")
     if missing: print("NOT IN CATALOG (add a section + line):", [(i, live[i]["trackName"]) for i in missing])
 
 

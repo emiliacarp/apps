@@ -64,7 +64,11 @@
   .line { color:var(--dim); font-size:14.5px; margin-top:5px }
   .foot { margin-top:auto; padding-top:16px; display:flex; align-items:center; gap:10px }
   .btn { padding:8px 15px; border-radius:99px; background:var(--red); color:#fff; font-weight:700; font-size:14px; white-space:nowrap }
-  .app.soon .btn { background:transparent; border:1px solid var(--line); color:var(--dim) }
+  .btn.off { background:transparent; border:1px solid var(--line); color:var(--dim) }
+  .btn.main::after { content:""; position:absolute; inset:0 }
+  .gp { position:relative; z-index:2; padding:7px 13px; border-radius:99px; border:1px solid var(--line); color:var(--ink); font-weight:650; font-size:13.5px; white-space:nowrap; background:rgba(20,17,15,.72) }
+  .gp:hover { border-color:var(--gold) }
+  .foot { flex-wrap:wrap }
   .price { color:var(--dim); font-size:13px }
   .shot { position:absolute; right:-14px; bottom:-70px; width:150px; aspect-ratio:300/650; object-fit:cover; object-position:top; border-radius:22px;
     border:5px solid #0a0908; box-shadow:0 14px 40px rgba(0,0,0,.6); transform:rotate(7deg); transition:transform .35s cubic-bezier(.2,.8,.2,1) }
@@ -90,7 +94,7 @@
     <p class="eyebrow">Skillecta apps</p>
     <h1>Small apps. <em>Big nights.</em></h1>
     <p class="sub">Party games, holiday games, family games and handy little tools for your phone, all made by one small studio.</p>
-    <div class="facts"><span><b id="nlive">__NLIVE__</b> apps on the App Store</span><span>Most are <b>$0.99</b>, once</span><span>No ads in our small apps</span></div>
+    <div class="facts"><span><b id="nlive">__NLIVE__</b> apps on the App Store</span><span><b>__NPLAY__</b> on Google Play</span><span>Most are <b>$0.99</b>, once</span><span>No ads in our small apps</span></div>
   </div>
   <div class="river" aria-hidden="true"><div class="row" id="rowA"></div><div class="row b" id="rowB"></div></div>
 </header>
@@ -113,26 +117,26 @@
 
 <footer>
   Made by <a href="https://skillecta.com">Skillecta Inc.</a> · <a href="mailto:contact@skillecta.com">contact@skillecta.com</a> · <a href="https://www.instagram.com/skillecta.inc/">@skillecta.inc</a><br>
-  Prices are the App Store's US prices right now and can change.
+  Prices are the App Store's US prices right now and can change. Google Play prices are shown on Google Play.
 </footer>
 
 <script>
 const APPS = /*APPS*/[];
 const SECTIONS = /*SECTIONS*/[];
-const PLAY_LIVE = new Set(/*PLAY*/[]);
 const HIDE = new Set(/*HIDE*/[]);
 const ANDROID = /Android/.test(navigator.userAgent || "");
 let filter = "all";
 
+// The main button: on an Android phone it goes to Google Play when the app is there; everywhere else to the App Store.
 function link(a) {
-  if (ANDROID) return a.slug ? (PLAY_LIVE.has(a.slug) && a.get ? a.slug + "/get/" : a.slug + "/") : a.url;
-  if (!a.live) return a.slug ? a.slug + "/" : "#";
+  if (ANDROID) return a.play || (a.slug ? a.slug + "/" : a.url);
+  if (!a.live) return a.slug ? a.slug + "/" : (a.play || "#");
   return a.get ? a.slug + "/get/" : a.url;
 }
 function label(a) {
-  if (ANDROID && a.slug) return PLAY_LIVE.has(a.slug) ? "Get it" : "See it";
-  if (!a.live) return "Coming soon";
-  return a.price === "Free" ? "Get · Free" : "Get · " + a.price;
+  if (ANDROID) return a.play ? "Get it on Google Play" : "iPhone only · See it";
+  if (!a.live) return a.play ? "iPhone: coming soon" : "Coming soon";
+  return a.price === "Free" ? "App Store · Free" : "App Store · " + a.price;
 }
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
@@ -145,12 +149,15 @@ function render() {
     sec.appendChild(el("h2", "", title));
     const grid = el("div", "grid");
     for (const a of list) {
-      const c = el("a", "app" + (a.live ? "" : " soon") + (a.shot ? "" : " noshot"));
-      c.href = link(a); if (/^https?:/.test(c.getAttribute("href"))) { c.target = "_blank"; c.rel = "noopener"; }
+      const off = ANDROID ? !a.play : !a.live;
+      const c = el("div", "app" + (off && !a.play ? " soon" : "") + (a.shot ? "" : " noshot"));
+      const ext = x => { if (/^https?:/.test(x.getAttribute("href"))) { x.target = "_blank"; x.rel = "noopener"; } };
       const ic = el("img", "ic"); ic.src = a.icon; ic.alt = ""; ic.loading = "lazy"; ic.width = 68; ic.height = 68;
       if (a.slug) ic.onerror = () => { ic.onerror = null; ic.src = "icons/" + a.slug + ".png"; };
       const txt = el("div", "txt"); txt.appendChild(el("div", "name", a.name)); txt.appendChild(el("div", "line", a.line));
-      const foot = el("div", "foot"); foot.appendChild(el("span", "btn", label(a)));
+      const foot = el("div", "foot");
+      const main = el("a", "btn main" + (off ? " off" : ""), label(a)); main.href = link(a); ext(main); main.setAttribute("aria-label", a.name + ": " + label(a)); foot.appendChild(main);
+      if (a.play && !ANDROID) { const g = el("a", "gp", "Google Play"); g.href = a.play; ext(g); g.setAttribute("aria-label", a.name + " on Google Play"); foot.appendChild(g); }
       c.append(ic, txt, foot);
       if (a.shot) { const s = el("img", "shot"); s.src = a.shot; s.alt = a.name + " screenshot"; s.loading = "lazy"; s.onerror = () => { s.remove(); c.classList.add("noshot"); }; c.appendChild(s); }
       grid.appendChild(c);
