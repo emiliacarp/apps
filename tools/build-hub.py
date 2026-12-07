@@ -41,7 +41,7 @@ CATALOG = {
 }
 # Not approved yet: name + local icon until the store has them.
 SOON = {
-    6840917893: "Santa Calls",
+    6840917893: "Beep, It's Santa",
     6843109437: "Stamp & File",
     6843849173: "Proof of Stuff",
 }
