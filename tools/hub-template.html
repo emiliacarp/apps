@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skillecta apps — small apps, big nights</title>
+<meta name="description" content="Party games, holiday games, family games and handy little tools for your phone, all from one small studio. Most cost $0.99, once.">
+<meta property="og:title" content="Skillecta apps — small apps, big nights">
+<meta property="og:description" content="Party games, holiday games, family games and handy little tools. Most cost $0.99, once.">
+<meta property="og:image" content="https://apps.skillecta.com/og.png">
+<link rel="icon" href="favicon.svg">
+<link rel="canonical" href="https://apps.skillecta.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f0d0c">
+<style>
+  :root { --bg:#0f0d0c; --card:#1a1715; --card2:#221e1b; --line:#2e2925; --ink:#f6f1e8; --dim:#a89e94; --red:#e2553a; --gold:#e6c87a; }
+  * { box-sizing:border-box; margin:0; padding:0 }
+  html { scroll-behavior:smooth }
+  body { background:var(--bg); color:var(--ink); font:16px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden }
+  a { color:inherit; text-decoration:none }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 20px }
+
+  /* hero */
+  .hero { position:relative; padding:56px 0 28px; text-align:center; overflow:hidden }
+  .hero::before { content:""; position:absolute; inset:-40% -20% auto; height:560px; pointer-events:none;
+    background:radial-gradient(closest-side, rgba(226,85,58,.22), transparent 70%) }
+  .mark { width:54px; height:54px; border-radius:50%; position:relative }
+  .eyebrow { margin-top:16px; font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--gold) }
+  h1 { position:relative; margin:10px auto 0; font-size:clamp(44px, 9vw, 96px); line-height:.95; letter-spacing:-.045em; font-weight:800 }
+  h1 em { font-style:normal; color:var(--red); display:block }
+  .sub { position:relative; margin:18px auto 0; max-width:36rem; color:var(--dim); font-size:clamp(16px, 2.2vw, 19px) }
+  .facts { position:relative; display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:20px }
+  .facts span { padding:6px 13px; border:1px solid var(--line); border-radius:99px; font-size:13px; color:var(--ink); background:rgba(255,255,255,.02) }
+  .facts b { color:var(--gold); font-weight:700 }
+
+  /* icon river */
+  .river { position:relative; margin:34px 0 6px; display:grid; gap:14px;
+    -webkit-mask-image:linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image:linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent) }
+  .row { display:flex; gap:14px; width:max-content; animation:slide 60s linear infinite }
+  .row.b { animation-duration:75s; animation-direction:reverse }
+  .row img { width:84px; height:84px; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,.5); background:var(--card) }
+  @keyframes slide { to { transform:translateX(-50%) } }
+
+  /* filter chips */
+  .chips { position:sticky; top:0; z-index:5; padding:12px 0; background:linear-gradient(var(--bg) 70%, transparent) }
+  .chips div { display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding:2px 20px; max-width:1180px; margin:0 auto }
+  .chips div::-webkit-scrollbar { display:none }
+  .chip { flex:none; padding:9px 16px; border-radius:99px; border:1px solid var(--line); background:var(--card); color:var(--dim); font:600 14px/1 inherit; cursor:pointer; transition:.15s }
+  .chip:hover { color:var(--ink) }
+  .chip[aria-pressed=true] { background:var(--ink); color:#14110f; border-color:var(--ink) }
+
+  /* sections + cards */
+  section { padding:26px 0 8px }
+  h2 { font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:var(--dim); font-weight:600; display:flex; align-items:center; gap:12px; margin-bottom:16px }
+  h2::after { content:""; flex:1; height:1px; background:var(--line) }
+  .grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)) }
+  .app { position:relative; display:flex; flex-direction:column; min-height:212px; padding:20px; border-radius:24px; overflow:hidden;
+    background:linear-gradient(160deg, var(--card2), var(--card)); border:1px solid var(--line); transition:transform .2s, border-color .2s, box-shadow .2s }
+  .app:hover { transform:translateY(-3px); border-color:#4a403a; box-shadow:0 18px 50px rgba(0,0,0,.45) }
+  .app .ic { width:68px; height:68px; border-radius:17px; box-shadow:0 8px 24px rgba(0,0,0,.5); background:var(--bg) }
+  .app .txt { max-width:58%; margin-top:14px }
+  .app.noshot .txt { max-width:100% }
+  .name { font-size:21px; font-weight:750; letter-spacing:-.02em; line-height:1.15 }
+  .line { color:var(--dim); font-size:14.5px; margin-top:5px }
+  .foot { margin-top:auto; padding-top:16px; display:flex; align-items:center; gap:10px }
+  .btn { padding:8px 15px; border-radius:99px; background:var(--red); color:#fff; font-weight:700; font-size:14px; white-space:nowrap }
+  .app.soon .btn { background:transparent; border:1px solid var(--line); color:var(--dim) }
+  .price { color:var(--dim); font-size:13px }
+  .shot { position:absolute; right:-14px; bottom:-70px; width:150px; aspect-ratio:300/650; object-fit:cover; object-position:top; border-radius:22px;
+    border:5px solid #0a0908; box-shadow:0 14px 40px rgba(0,0,0,.6); transform:rotate(7deg); transition:transform .35s cubic-bezier(.2,.8,.2,1) }
+  .app:hover .shot { transform:rotate(3deg) translateY(-16px) }
+  .app.soon { opacity:.8 }
+  [hidden] { display:none !important }
+
+  .printables { list-style:none; display:grid; gap:10px; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)) }
+  .printables a { display:block; padding:14px 16px; border-radius:16px; border:1px dashed var(--line); color:var(--ink); font-weight:600 }
+  .printables a:hover { border-color:var(--gold) }
+  .printables span { display:block; color:var(--dim); font-weight:400; font-size:14px; margin-top:2px }
+
+  footer { margin:44px 0 0; padding:26px 20px 40px; border-top:1px solid var(--line); text-align:center; color:var(--dim); font-size:14px; line-height:1.8 }
+  footer a { color:var(--ink) }
+  @media (max-width:420px) { .grid { grid-template-columns:1fr } .shot { width:132px } }
+  @media (prefers-reduced-motion:reduce) { .row { animation:none } .app, .shot { transition:none } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <img class="mark" src="favicon.svg" alt="Skillecta">
+    <p class="eyebrow">Skillecta apps</p>
+    <h1>Small apps. <em>Big nights.</em></h1>
+    <p class="sub">Party games, holiday games, family games and handy little tools for your phone, all made by one small studio.</p>
+    <div class="facts"><span><b id="nlive">__NLIVE__</b> apps on the App Store</span><span>Most are <b>$0.99</b>, once</span><span>No ads in our small apps</span></div>
+  </div>
+  <div class="river" aria-hidden="true"><div class="row" id="rowA"></div><div class="row b" id="rowB"></div></div>
+</header>
+
+<nav class="chips" aria-label="Filter apps"><div id="chips"></div></nav>
+
+<main class="wrap" id="sections"></main>
+
+<div class="wrap">
+  <section id="printables">
+    <h2>Free printables</h2>
+    <ul class="printables">
+      <li><a href="white-elephant/rules/">White elephant rules<span>with 8 steal twists</span></a></li>
+      <li><a href="office-party-kit/">Office holiday party kit<span>the 10-minute plan</span></a></li>
+      <li><a href="dinner-bingo/printable/">Christmas Dinner Bingo<span>4 printable cards</span></a></li>
+      <li><a href="chore-piggy/chore-chart/">Chore chart by age<span>ages 2 to 12</span></a></li>
+    </ul>
+  </section>
+</div>
+
+<footer>
+  Made by <a href="https://skillecta.com">Skillecta Inc.</a> · <a href="mailto:contact@skillecta.com">contact@skillecta.com</a> · <a href="https://www.instagram.com/skillecta.inc/">@skillecta.inc</a><br>
+  Prices are the App Store's US prices right now and can change.
+</footer>
+
+<script>
+const APPS = /*APPS*/[];
+const SECTIONS = /*SECTIONS*/[];
+const PLAY_LIVE = new Set(/*PLAY*/[]);
+const HIDE = new Set(/*HIDE*/[]);
+const ANDROID = /Android/.test(navigator.userAgent || "");
+let filter = "all";
+
+function link(a) {
+  if (ANDROID) return a.slug ? (PLAY_LIVE.has(a.slug) && a.get ? a.slug + "/get/" : a.slug + "/") : a.url;
+  if (!a.live) return a.slug ? a.slug + "/" : "#";
+  return a.get ? a.slug + "/get/" : a.url;
+}
+function label(a) {
+  if (ANDROID && a.slug) return PLAY_LIVE.has(a.slug) ? "Get it" : "See it";
+  if (!a.live) return "Coming soon";
+  return a.price === "Free" ? "Get · Free" : "Get · " + a.price;
+}
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+function render() {
+  const root = document.getElementById("sections"); root.textContent = "";
+  for (const [key, title] of SECTIONS) {
+    const list = APPS.filter(a => a.sec === key).sort((x, y) => (y.live - x.live));
+    if (!list.length) continue;
+    const sec = el("section"); sec.id = key; sec.hidden = filter !== "all" && filter !== key;
+    sec.appendChild(el("h2", "", title));
+    const grid = el("div", "grid");
+    for (const a of list) {
+      const c = el("a", "app" + (a.live ? "" : " soon") + (a.shot ? "" : " noshot"));
+      c.href = link(a); if (/^https?:/.test(c.getAttribute("href"))) { c.target = "_blank"; c.rel = "noopener"; }
+      const ic = el("img", "ic"); ic.src = a.icon; ic.alt = ""; ic.loading = "lazy"; ic.width = 68; ic.height = 68;
+      if (a.slug) ic.onerror = () => { ic.onerror = null; ic.src = "icons/" + a.slug + ".png"; };
+      const txt = el("div", "txt"); txt.appendChild(el("div", "name", a.name)); txt.appendChild(el("div", "line", a.line));
+      const foot = el("div", "foot"); foot.appendChild(el("span", "btn", label(a)));
+      c.append(ic, txt, foot);
+      if (a.shot) { const s = el("img", "shot"); s.src = a.shot; s.alt = a.name + " screenshot"; s.loading = "lazy"; s.onerror = () => { s.remove(); c.classList.add("noshot"); }; c.appendChild(s); }
+      grid.appendChild(c);
+    }
+    sec.appendChild(grid); root.appendChild(sec);
+  }
+  document.getElementById("nlive").textContent = APPS.filter(a => a.live).length;
+}
+function chips() {
+  const box = document.getElementById("chips"); box.textContent = "";
+  for (const [key, title] of [["all", "All apps"], ...SECTIONS]) {
+    const b = el("button", "chip", title); b.type = "button"; b.setAttribute("aria-pressed", String(filter === key));
+    b.onclick = () => { filter = key; chips(); render(); if (key !== "all") document.getElementById(key).scrollIntoView({ block: "start" }); };
+    box.appendChild(b);
+  }
+}
+function river() {
+  const icons = APPS.filter(a => a.live).map(a => a.icon);
+  const half = Math.ceil(icons.length / 2);
+  for (const [id, set] of [["rowA", icons.slice(0, half)], ["rowB", icons.slice(half)]]) {
+    const row = document.getElementById(id); row.textContent = "";
+    for (const src of [...set, ...set, ...set, ...set]) { const i = el("img"); i.src = src; i.alt = ""; i.loading = "lazy"; row.appendChild(i); }
+  }
+}
+chips(); render(); river();
+
+// Ask the App Store again: new approvals, renames and price changes show up without a rebuild.
+window.__apps = d => {
+  let changed = false;
+  for (const r of (d.results || [])) {
+    if (r.wrapperType !== "software" || HIDE.has(r.trackId)) continue;
+    const a = APPS.find(x => x.id === r.trackId); if (!a) continue;
+    const shots = r.screenshotUrls && r.screenshotUrls.length ? r.screenshotUrls : (r.ipadScreenshotUrls || []);
+    const next = { live: true, price: r.formattedPrice, name: r.trackName.split(":")[0].split(" - ")[0].trim(),
+      icon: r.artworkUrl512.replace("512x512bb", "256x256bb"), shot: shots[0] ? shots[0].replace("320x480bb", "300x650bb") : a.shot, url: r.trackViewUrl.split("?")[0] };
+    for (const k in next) if (a[k] !== next[k]) { a[k] = next[k]; changed = true; }
+  }
+  if (changed) { render(); river(); }
+};
+const s = document.createElement("script");
+s.src = "https://itunes.apple.com/lookup?id=__ARTIST__&entity=software&country=us&limit=200&callback=__apps";
+document.body.appendChild(s);
+</script>
+</body>
+</html>
