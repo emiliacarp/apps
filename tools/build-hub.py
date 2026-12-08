@@ -28,7 +28,7 @@ CATALOG = {
     6842143307: ("chore-piggy", "family", "Chore stickers and allowance jars for kids."),
     6840839600: ("afterparty-cam", "everyday", "Shoot all night. Photos develop next morning."),
     6840836522: ("still-kicking", "everyday", "One tap a day for people who live alone."),
-    6843109483: ("sealed", "everyday", "A dated log of what happened, kept on your phone."),
+    6843109483: ("steeldrawer", "everyday", "A dated log of what happened, kept on your phone."),
     6843109437: ("paper-trail", "everyday", "Log every handoff, with the time and place."),
     6843849173: ("proof-of-stuff", "everyday", "A home inventory for the day you need a claim."),
     6761286383: (None, "platform", "Learning games kids actually ask to play."),
