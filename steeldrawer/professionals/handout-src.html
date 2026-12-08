@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Steel Drawer: handout</title>
+<style>
+  @font-face { font-family:"Barlow Condensed"; font-weight:600 700; src:url("BarlowCondensed-SemiBold.ttf") format("truetype"); }
+  @page { size: Letter; margin: 0; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; }
+  body { position:relative; width:8.5in; height:11in; overflow:hidden; font:11pt/1.42 -apple-system, "Helvetica Neue", Arial, sans-serif; color:#1C2422; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .top { background:#0B110E; color:#E3E8E6; padding:.42in .6in .36in; display:flex; gap:.35in; align-items:center; }
+  .top img.icon { width:1in; height:1in; border-radius:.22in; }
+  .kicker { font:700 9pt/1 "Barlow Condensed", "Arial Narrow", sans-serif; letter-spacing:.18em; background:#A8231F; color:#F4ECE3; display:inline-block; padding:5px 8px; border-radius:3px; }
+  h1 { font:700 40pt/1 "Barlow Condensed", "Arial Narrow", sans-serif; letter-spacing:.1em; text-transform:uppercase; margin:8px 0 6px; }
+  .tag { font-size:13.5pt; color:#C9D1CD; margin:0; }
+  .body { padding:.3in .6in 0; }
+  h2 { font:700 15pt/1.1 "Barlow Condensed", "Arial Narrow", sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#A8231F; margin:0 0 6px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:.35in; margin-bottom:.2in; }
+  ol, ul { margin:0; padding-left:18px; }
+  li { margin:0 0 5px; }
+  .steps li::marker { font-weight:700; color:#A8231F; }
+  .box { background:#DCE1D8; border-radius:8px; padding:.16in .2in; }
+  .mono { font:600 9.5pt/1.4 Menlo, ui-monospace, monospace; }
+  .get { display:grid; grid-template-columns:1.75in 1fr; gap:.3in; align-items:center; border:2px solid #0B110E; border-radius:10px; padding:.2in .24in; margin:.02in 0 .2in; }
+  .get img { width:1.75in; height:1.75in; display:block; }
+  .get .big { font:700 24pt/1.05 "Barlow Condensed", "Arial Narrow", sans-serif; letter-spacing:.04em; text-transform:uppercase; margin:0 0 6px; }
+  .get p { margin:0 0 6px; }
+  .url { font:700 12.5pt/1.3 Menlo, ui-monospace, monospace; }
+  .safety { border-left:4px solid #A8231F; padding:.02in 0 .02in .16in; font-size:9.5pt; color:#2E3835; }
+  .safety p { margin:0 0 4px; }
+  .foot { position:absolute; left:.6in; right:.6in; bottom:.32in; font-size:9pt; color:#5B6662; display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+<div class="top">
+  <img class="icon" src="../get/icon.png" alt="">
+  <div>
+    <span class="kicker">FREE ON IPHONE AND ANDROID</span>
+    <h1>Steel Drawer</h1>
+    <p class="tag">Your private timeline. One true record for your lawyer.</p>
+  </div>
+</div>
+
+<div class="body">
+  <div class="row">
+    <div>
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><b>Log it in seconds.</b> The time is stamped when you tap. Add what happened, where, who saw it, and screenshots, photos or documents.</li>
+        <li><b>Press and hold to seal it.</b> Each entry is sealed with the date and time. If anything were changed later, it would show.</li>
+        <li><b>Export one file for your lawyer or advocate.</b> A case file with a summary, a timeline and numbered exhibits.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>Private by design</h2>
+      <ul>
+        <li>No account and no sign-up</li>
+        <li>Nothing is sent anywhere until you export it</li>
+        <li>Optional Face ID, fingerprint or screen lock</li>
+        <li>Left out of iCloud and Google backups on purpose</li>
+        <li>Free, with every feature included. No ads</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="get">
+    <img src="qr-handout.png" alt="QR code" style="image-rendering:pixelated">
+    <div>
+      <p class="big">Scan to get it free</p>
+      <p>Works on any phone: iPhones open the App Store, Android phones open Google Play. Or search <b>Steel Drawer</b> in either store.</p>
+      <p class="url">apps.skillecta.com/steeldrawer/get</p>
+    </div>
+  </div>
+
+  <div class="row" style="margin-bottom:0">
+    <div class="box">
+      <h2 style="color:#1C2422">For your lawyer</h2>
+      <p style="margin:0 0 4px">The case file holds:</p>
+      <ul>
+        <li><span class="mono">1-Summary-and-timeline.pdf</span></li>
+        <li><span class="mono">2-Full-log.pdf</span></li>
+        <li><span class="mono">exhibits/</span> every original file, unchanged</li>
+        <li>An exhibit list and fingerprints (<span style="white-space:nowrap">SHA-256</span>)</li>
+      </ul>
+    </div>
+    <div class="safety">
+      <p><b>Stay safe.</b> If someone you're afraid of may have access to your phone or its Apple or Google account, use a phone they have never had access to.</p>
+      <p><b>In danger right now? Call 911.</b> National Domestic Violence Hotline: 1-800-799-7233, or text START to 88788.</p>
+      <p>The seals show your record wasn't changed after you saved it. They can't show what happened, and a court decides what it accepts. Steel Drawer is not legal advice and not an emergency service.</p>
+    </div>
+  </div>
+</div>
+
+<div class="foot"><span>Steel Drawer: Incident Log · Skillecta Inc · contact@skillecta.com</span><span>apps.skillecta.com/steeldrawer</span></div>
+</body>
+</html>

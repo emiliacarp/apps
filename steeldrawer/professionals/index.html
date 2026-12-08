@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steel Drawer for lawyers and advocates</title>
+<meta name="description" content="Steel Drawer helps your clients keep a private, dated, sealed timeline of what happened and hand you one organized case file with numbered exhibits. Free on iPhone and Android. No account, no data collected.">
+<meta property="og:title" content="Steel Drawer for lawyers and advocates">
+<meta property="og:description" content="Your client's private timeline, sealed and organized for your file. Free on iPhone and Android.">
+<meta property="og:image" content="https://apps.skillecta.com/steeldrawer/get/icon.png">
+<meta property="og:url" content="https://apps.skillecta.com/steeldrawer/professionals/">
+<link rel="canonical" href="https://apps.skillecta.com/steeldrawer/professionals/">
+<style>
+  @font-face { font-family:"Barlow Condensed"; font-weight:600 700; src:url("BarlowCondensed-SemiBold.ttf") format("truetype"); font-display:swap; }
+  :root { --bg:#0B110E; --ink:#E3E8E6; --soft:#C9D1CD; --dim:#8C9692; --red:#A8231F; --link:#CB3B31; --steel:#DCE1D8; --panel:#141C18; --line:#26302B; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 -apple-system, system-ui, sans-serif; }
+  a { color:var(--link); }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 22px; }
+  .cond { font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif; }
+  header { padding:28px 0 0; }
+  .crumb { font-size:15px; color:var(--dim); }
+  .crumb a { color:var(--soft); text-decoration:none; }
+  .hero { display:grid; grid-template-columns:1.15fr .85fr; gap:42px; align-items:center; padding:34px 22px 30px; }
+  .kicker { font:600 13px/1 "Barlow Condensed","Arial Narrow",system-ui,sans-serif; letter-spacing:.18em; color:#F4ECE3; background:var(--red); display:inline-block; padding:8px 12px; border-radius:4px; }
+  h1 { font:700 56px/1 "Barlow Condensed","Arial Narrow",system-ui,sans-serif; letter-spacing:.04em; text-transform:uppercase; margin:16px 0 16px; }
+  .lede { font-size:19px; color:var(--soft); margin:0 0 22px; }
+  .lede b { color:var(--ink); }
+  .ctas { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .btn { display:inline-block; background:var(--red); color:#fff; text-decoration:none; font-weight:700; padding:14px 20px; border-radius:10px; box-shadow:0 4px 0 #6E1512; }
+  .btn.ghost { background:transparent; color:var(--ink); border:1px solid #3A4540; box-shadow:none; }
+  .phones { display:flex; gap:14px; justify-content:center; }
+  .phones img { width:48%; max-width:240px; border-radius:22px; border:1px solid var(--line); box-shadow:0 18px 40px rgba(0,0,0,.45); }
+  .phones img:nth-child(2) { margin-top:42px; }
+  section { padding:40px 0; border-top:1px solid var(--line); }
+  h2 { font:700 34px/1.1 "Barlow Condensed","Arial Narrow",system-ui,sans-serif; letter-spacing:.05em; text-transform:uppercase; margin:0 0 10px; }
+  .sub { color:var(--soft); margin:0 0 26px; max-width:720px; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px 22px; }
+  .card h3 { font:700 21px/1.2 "Barlow Condensed","Arial Narrow",system-ui,sans-serif; letter-spacing:.06em; text-transform:uppercase; margin:0 0 8px; }
+  .card p, .card li { color:var(--soft); margin:0 0 8px; font-size:16px; }
+  .card ul { margin:0; padding-left:18px; }
+  .file { font:600 14px/1.4 ui-monospace, Menlo, monospace; color:var(--ink); }
+  .split { display:grid; grid-template-columns:.8fr 1.2fr; gap:36px; align-items:start; }
+  .shots { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+  .shots figure { margin:0; }
+  .shots img { width:100%; border-radius:16px; border:1px solid var(--line); }
+  .shots figcaption { font-size:14px; color:var(--dim); margin-top:6px; text-align:center; }
+  .steel { background:var(--steel); color:#1C2422; border-radius:10px; padding:22px 26px; }
+  .steel p, .steel li { color:#1C2422; }
+  .steel h3 { margin-top:0; }
+  .steps { counter-reset:s; list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .steps li { counter-increment:s; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px 22px; color:var(--soft); }
+  .steps li:before { content:counter(s); display:block; font:700 40px/1 "Barlow Condensed","Arial Narrow",system-ui,sans-serif; color:var(--link); margin-bottom:8px; }
+  .steps b { color:var(--ink); display:block; margin-bottom:4px; }
+  .danger { border:2px solid var(--red); border-radius:10px; padding:16px 20px; }
+  .danger p { margin:0 0 8px; color:var(--soft); }
+  .pass { display:grid; grid-template-columns:auto 1fr; gap:28px; align-items:center; }
+  .qr { background:#fff; border-radius:10px; padding:10px; width:170px; height:170px; }
+  .qr img { width:100%; height:100%; display:block; }
+  code { font:14px ui-monospace, Menlo, monospace; background:var(--panel); border:1px solid var(--line); padding:2px 6px; border-radius:5px; color:var(--ink); word-break:break-all; }
+  .stores { display:flex; flex-wrap:wrap; gap:12px; margin:16px 0 0; }
+  .stores img { height:48px; width:auto; display:block; }
+  footer { border-top:1px solid var(--line); padding:26px 0 60px; color:var(--dim); font-size:14px; }
+  footer a { color:var(--soft); }
+  @media (max-width: 860px) {
+    .hero, .split { grid-template-columns:1fr; gap:26px; }
+    .grid, .steps { grid-template-columns:1fr; }
+    h1 { font-size:44px; }
+    .pass { grid-template-columns:1fr; }
+  }
+  @media (max-width: 420px) { h1 { font-size:38px; } .phones img:nth-child(2) { margin-top:24px; } }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="crumb"><a href="/steeldrawer/">Steel Drawer</a> › For lawyers and advocates</div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <span class="kicker">FOR LAWYERS &amp; ADVOCATES</span>
+      <h1>One true record, ready for your file.</h1>
+      <p class="lede">Steel Drawer is a private timeline your client keeps on their phone: what happened, when, and the screenshots, photos, texts, emails and documents that go with it. Each entry is sealed with the date and time. When you need it, they hand you <b>one organized case file with numbered exhibits</b>. <b>Free on iPhone and Android.</b></p>
+      <div class="ctas">
+        <a class="btn" href="handout.pdf">Download the one-page handout</a>
+        <a class="btn ghost" href="#pass-it-on">Get the link for clients</a>
+      </div>
+    </div>
+    <div class="phones">
+      <img src="img/incident.jpg" alt="A sealed entry in Steel Drawer: date, time, type, what happened, where, and the attached evidence" width="540" height="962">
+      <img src="img/integrity.jpg" alt="The Integrity screen: all 29 entries intact, with the root seal" width="540" height="962">
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>What your client hands you</h2>
+      <p class="sub">Clients make these in the app's Export screen and send them however you like: email, AirDrop, Google Drive or Dropbox. The files are named plainly, like <code>Log-2026-12-07.pdf</code>.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Case file for a lawyer</h3>
+          <p>One ZIP, made for you to read first:</p>
+          <ul>
+            <li><span class="file">1-Summary-and-timeline.pdf</span>: case summary, timeline, exhibit list and integrity statement</li>
+            <li><span class="file">2-Full-log.pdf</span>: every entry, order, witness statement and seal</li>
+            <li><span class="file">exhibits/</span>: each original file, unchanged, named by exhibit number</li>
+            <li><span class="file">exhibit-list.csv</span> and <span class="file">manifest.csv</span> with SHA-256 fingerprints</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>The report (PDF)</h3>
+          <p>A cover with charts, an incident log table, impact, protective orders, witness statements, an evidence index with fingerprints, a photo appendix and an integrity statement. "Page x of y" on every page.</p>
+        </div>
+        <div class="card">
+          <h3>Evidence package (ZIP)</h3>
+          <p>The PDF plus every original file exactly as it was imported, and a <span class="file">manifest.csv</span> listing each file's fingerprint, so anyone can check that nothing was changed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <h2>What "sealed" means, honestly</h2>
+        <p class="sub">When your client seals an entry, Steel Drawer makes a SHA-256 fingerprint of its words, times, details and attached files, joined to the seal before it. If anything were changed later, the seals would no longer match, and the Integrity screen would show it.</p>
+        <div class="steel">
+          <p><b>Revisions and removals stay on record.</b> A revision is sealed as a new version and the original stays. A removed entry is marked removed and still prints in every export.</p>
+          <p><b>If an entry is written later,</b> it says so: "written later, on [date]."</p>
+          <p style="margin:0"><b>What it can't do.</b> The seals show the record wasn't changed after it was saved. They don't show that what was written is true, and they don't guarantee a court will accept it. The judge decides.</p>
+        </div>
+      </div>
+      <div class="shots">
+        <figure><img src="img/evidence.jpg" alt="The evidence vault: each file with its size, original date and SHA-256 fingerprint" width="540" height="962" loading="lazy"><figcaption>Evidence, kept byte for byte</figcaption></figure>
+        <figure><img src="img/pattern.jpg" alt="The pattern screen: incidents per week, counts by type and the first-to-latest span" width="540" height="962" loading="lazy"><figcaption>The pattern over time</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Why it's safe to recommend</h2>
+      <p class="sub">Steel Drawer was built for people whose privacy matters most.</p>
+      <div class="grid">
+        <div class="card"><h3>Nothing on our servers</h3><p>No account and no sign-up. The app collects no data and makes no network connections. The record stays on the phone until your client exports it.</p></div>
+        <div class="card"><h3>Locked and out of sight</h3><p>An optional lock: Face ID or a passcode on iPhone, and fingerprint, face or the screen lock on Android. On iPhone, the app switcher shows a closed vault door, never the record.</p></div>
+        <div class="card"><h3>Not in cloud backups</h3><p>The record is kept out of iCloud and Google backups on purpose. Clients can make one password-encrypted backup file and restore it on a new iPhone or Android phone.</p></div>
+        <div class="card"><h3>Free, with nothing locked</h3><p>Every feature is free for everyone. No ads. There's an optional tip, and it changes nothing in the app.</p></div>
+        <div class="card"><h3>Organized, not a free-for-all</h3><p>23 kinds of incident plus eight for trouble at work, one "box" per person or source, protective orders with countdowns, and a witness statement form a witness can sign on the phone.</p></div>
+        <div class="card"><h3>Guidance with sources</h3><p>A step-by-step roadmap, a roadmap for workplace harassment with fill-in letters for HR, and plain-language articles that cite their sources. General information, not legal advice.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>How your client uses it</h2>
+      <ol class="steps">
+        <li><b>Log it in seconds.</b>The time is stamped when they tap. They add what happened, where, who saw it, and the screenshots or photos.</li>
+        <li><b>Press and hold to seal it.</b>The entry gets a seal code made from its own words, its files and the seal before it.</li>
+        <li><b>Export one file for you.</b>When you ask, they make the case file and send it. Nothing leaves the phone before that.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="danger">
+        <p><b style="color:var(--ink)">Before you recommend it.</b> If someone your client is afraid of may have access to their phone, or to its Apple or Google account, they should use Steel Drawer on a device that person has never had access to. A tip receipt shows the app's name in App Store or Google Play purchase history.</p>
+        <p style="margin:0">Steel Drawer is not an emergency service and not legal advice. In danger right now: call 911. The app lists help lines such as the National Domestic Violence Hotline, 1-800-799-7233, as text, and nothing is dialed until the person confirms.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pass-it-on">
+    <div class="wrap pass">
+      <div class="qr"><img src="qr-handout.png" style="image-rendering:pixelated" alt="QR code that opens Steel Drawer in the App Store or Google Play" width="170" height="170"></div>
+      <div>
+        <h2>Pass it on</h2>
+        <p class="sub" style="margin-bottom:12px">One link works on every phone: iPhones open the App Store, and Android phones open Google Play.</p>
+        <p style="margin:0 0 14px"><code>apps.skillecta.com/steeldrawer/get</code></p>
+        <div class="ctas">
+          <a class="btn" href="handout.pdf">Print the one-page handout</a>
+        </div>
+        <div class="stores">
+          <a href="https://apps.apple.com/app/apple-store/id6843109483?pt=128558135&amp;ct=pros_ios&amp;mt=8"><img src="../appstore-badge.svg" alt="Download on the App Store" width="144" height="48"></a>
+          <a href="https://play.google.com/store/apps/details?id=com.skillecta.sealed&amp;referrer=utm_source%3Dpros%26utm_medium%3Dweb%26utm_campaign%3Dpros_android"><img src="../googleplay-badge.png" alt="Get it on Google Play" width="161" height="48"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Tell us what's missing</h2>
+      <p class="sub" style="margin:0">You know what a useful record looks like better than we do. If the export is missing something you need, or something in the app would worry you, email <a href="mailto:contact@skillecta.com?subject=Steel%20Drawer%20feedback">contact@skillecta.com</a>. We read every message, and we change the app when it helps. Please don't send client records or evidence.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  Steel Drawer: Incident Log is published by Skillecta Inc. It is not legal advice and not an emergency service. · <a href="/steeldrawer/#privacy">Privacy policy</a> · <a href="/steeldrawer/#terms">Terms of Use</a> · <a href="/steeldrawer/">About the app</a>
+</footer>
+</body>
+</html>
